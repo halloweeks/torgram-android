@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Torgram</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <!-- Splash: visible until app.js decides where to go -->
+  <section class="view center" id="view-splash">
+    <div class="brand-mark" aria-hidden="true">T</div>
+  </section>
+
+  <!-- AUTH: welcome + import -->
+  <section class="view center" id="view-auth" hidden>
+    <main class="welcome" id="auth-welcome">
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <p class="eyebrow">WELCOME TO</p>
+      <h1 class="hero">Torgram</h1>
+      <p class="intro">A community built around open networks and cryptographic identity.</p>
+      <div class="choices">
+        <button class="choice primary" id="create-button" type="button">
+          <span class="choice-icon" aria-hidden="true">&#xFF0B;</span>
+          <span class="choice-copy"><strong>Create account</strong><small>Create a new Torgram identity on this device.</small></span>
+          <span class="chevron" aria-hidden="true">&#x203A;</span>
+        </button>
+        <button class="choice" id="login-button" type="button">
+          <span class="choice-icon outline" aria-hidden="true">&#x2197;</span>
+          <span class="choice-copy"><strong>Log in to existing account</strong><small>Import an identity you already have.</small></span>
+          <span class="chevron" aria-hidden="true">&#x203A;</span>
+        </button>
+      </div>
+      <p class="footnote">Your identity is yours. Keep your recovery backup somewhere safe.</p>
+    </main>
+    <section class="flow" id="auth-import" hidden>
+      <button class="link-button" id="auth-back" type="button">&#x2039; Back</button>
+      <div class="flow-content">
+        <div class="mini-mark" aria-hidden="true">T</div>
+        <h2>Import your identity</h2>
+        <p class="intro left">Enter your 32-byte private identity key (64 hexadecimal characters).</p>
+        <label for="identity-input">Identity backup</label>
+        <textarea id="identity-input" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your identity backup"></textarea>
+        <p class="note">This is sensitive. Only import an identity into the official Torgram app on a device you trust.</p>
+        <button class="submit" id="import-button" type="button">Import identity</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- CHATS -->
+  <section class="view" id="view-chats" hidden>
+    <header class="topbar">
+      <div class="brand"><strong>Torgram</strong><small id="connection-state">NConnecting&hellip;</small></div>
+    </header>
+    <div class="filter-strip" id="filter-strip">
+      <button class="filter active" type="button" data-filter="all">All</button>
+      <button class="filter" type="button" data-filter="group">Groups</button>
+      <button class="filter" type="button" data-filter="channel">Channels</button>
+      <button class="filter" type="button" data-filter="bot">Bots</button>
+    </div>
+    <div class="scroll with-nav" id="chat-scroll">
+      <div id="chat-items"></div>
+      <div class="empty" id="chats-empty">
+        <div class="empty-art" aria-hidden="true">&#x1F4AC;</div>
+        <h2>No chats yet</h2>
+        <p>Tap <b class="accent">+</b> and enter a public key. Torgram will connect and identify whether it is a group, channel, bot or person.</p>
+      </div>
+    </div>
+    <button class="fab" id="add-button" type="button" aria-label="Add a chat">+</button>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="view" id="view-contacts" hidden>
+    <header class="topbar"><div class="brand"><strong>Contacts</strong><small>People you chat with</small></div></header>
+    <div class="scroll with-nav">
+      <div id="contact-items"></div>
+      <div class="empty" id="contacts-empty">
+        <div class="empty-art" aria-hidden="true">&#x1F464;</div>
+        <h2>No contacts yet</h2>
+        <p>People you add by public key will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings" hidden>
+    <header class="topbar"><div class="brand"><strong>Settings</strong><small>Identity &amp; preferences</small></div></header>
+    <div class="scroll with-nav pad" id="settings-body"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="view" id="view-chat" hidden>
+    <header class="topbar chat-top">
+      <button class="icon-button" id="chat-back" type="button" aria-label="Back">&#x2039;</button>
+      <button class="chat-head" id="chat-head" type="button">
+        <span class="avatar sm" id="chat-avatar"></span>
+        <span class="chat-head-copy"><strong id="chat-title"></strong><small id="chat-sub"></small></span>
+      </button>
+      <button class="icon-button" id="chat-more" type="button" aria-label="Info">&#x22EE;</button>
+    </header>
+    <button class="pinned-bar" id="pinned-bar" type="button" hidden>
+      <span class="pin-icon">&#x1F4CC;</span><span class="pin-text" id="pinned-text"></span>
+    </button>
+    <div class="messages" id="messages"></div>
+    <div class="commands" id="command-row" hidden></div>
+    <div class="context-bar" id="context-bar" hidden>
+      <div class="context-copy"><strong id="context-title"></strong><span id="context-text"></span></div>
+      <button class="icon-button" id="context-cancel" type="button" aria-label="Cancel">&times;</button>
+    </div>
+    <div class="composer" id="composer">
+      <textarea id="message-input" rows="1" placeholder="Message" autocomplete="off" spellcheck="true"></textarea>
+      <button class="send" id="send-button" type="button" aria-label="Send">&#x27A4;</button>
+    </div>
+    <div class="readonly-bar" id="readonly-bar" hidden></div>
+  </section>
+
+  <!-- INFO (group / channel / bot / user) -->
+  <section class="view" id="view-info" hidden>
+    <header class="topbar chat-top">
+      <button class="icon-button" id="info-back" type="button" aria-label="Back">&#x2039;</button>
+      <div class="brand"><strong id="info-heading">Info</strong></div>
+    </header>
+    <div class="scroll pad" id="info-body"></div>
+  </section>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation" hidden>
+    <button class="bottom-item active" type="button" data-tab="chats"><span class="nav-icon">&#x1F4AC;</span><small>Chats</small></button>
+    <button class="bottom-item" type="button" data-tab="contacts"><span class="nav-icon">&#x1F464;</span><small>Contacts</small></button>
+    <button class="bottom-item" type="button" data-tab="settings"><span class="nav-icon">&#x2699;</span><small>Settings</small></button>
+  </nav>
+
+  <!-- Overlays (built by app.js) -->
+  <div class="backdrop" id="dialog-backdrop" hidden><section class="dialog" id="dialog-box" role="dialog" aria-modal="true"></section></div>
+  <div class="backdrop bottom" id="sheet-backdrop" hidden><section class="sheet" id="sheet-box"></section></div>
+  <div class="loading-overlay" id="loading-overlay" hidden role="dialog" aria-modal="true">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <h3 id="loading-title">Please wait</h3>
+      <p id="loading-message">Working on your request&hellip;</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- mock.js is for browser testing only: delete this line in the Android build -->
+  <script src="mock.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

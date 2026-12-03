@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Torgram</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="app-shell" id="main-app">
+    <header class="topbar">
+      <!-- <div class="brand"><strong>Torgram</strong><small id="connection-state">Community</small></div>-->
+      <div class="brand"><strong>Connecting...</strong></div>
+    </header>
+
+    <main class="chat-list" id="chat-list">
+      <div class="filter-strip" aria-label="Chat filters">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="groups">Groups</button>
+        <button class="filter" type="button" data-filter="channels">Channels</button>
+        <button class="filter" type="button" data-filter="bots">Bots</button>
+      </div>
+      <div class="chat-items" id="chat-items"></div>
+      <section class="empty-state" id="empty-state">
+        <div class="empty-art" aria-hidden="true"><div class="art-circle"><span class="bubble bubble-one"></span><span class="bubble bubble-two"></span><span class="bubble bubble-three"></span></div></div>
+        <h1>No chats yet</h1>
+        <p>Tap <span class="inline-plus">+</span> and enter a public key. Torgram will connect and identify whether it is a group, channel, bot or person.</p>
+      </section>
+    </main>
+
+    <button class="fab" id="add-button" type="button" aria-label="Add a chat">+</button>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="bottom-item active" type="button" data-tab="chats"><span class="nav-icon">▤</span><small>Chats</small></button>
+      <button class="bottom-item" type="button" data-tab="contacts"><span class="nav-icon">♙</span><small>Contacts</small></button>
+      <button class="bottom-item" type="button" data-tab="settings"><span class="nav-icon">⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <div class="key-dialog-backdrop" id="key-dialog-backdrop" hidden>
+    <section class="key-dialog" role="dialog" aria-modal="true" aria-labelledby="key-dialog-title">
+      <button id="close-key-dialog" class="close-button dialog-close" type="button" aria-label="Close">×</button>
+      <div class="dialog-symbol" aria-hidden="true">⌕</div>
+      <h2 id="key-dialog-title">Open by public key</h2>
+      <p id="key-dialog-description">Enter a Torgram public key to connect. Torgram will identify the peer automatically.</p>
+      <label for="public-key-input">Public key</label>
+      <textarea id="public-key-input" rows="3" placeholder="Paste public key" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+      <p class="dialog-error" id="dialog-error" hidden></p>
+      <button class="confirm-button" id="confirm-key" type="button">Connect</button>
+    </section>
+  </div>
+
+  <div class="toast" id="main-toast" role="status" aria-live="polite" hidden></div>
+  <script src="../../shared/torgram.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Welcome to Torgram</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="welcome" id="welcome-screen">
+    <div class="brand-mark" aria-hidden="true">T</div>
+    <p class="eyebrow">WELCOME TO</p>
+    <h1>Torgram</h1>
+    <p class="intro">A community built around open networks and cryptographic identity.</p>
+    <div class="choices">
+      <button class="choice primary" id="create-button" type="button">
+        <span class="choice-icon" aria-hidden="true">＋</span>
+        <span class="choice-copy"><strong>Create account</strong><small>Create a new Torgram identity on this device.</small></span>
+        <span class="chevron" aria-hidden="true">›</span>
+      </button>
+      <button class="choice" id="login-button" type="button">
+        <span class="choice-icon outline" aria-hidden="true">↗</span>
+        <span class="choice-copy"><strong>Log in to existing account</strong><small>Import an identity you already have.</small></span>
+        <span class="chevron" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="footnote">Your identity is yours. Keep your recovery backup somewhere safe.</p>
+  </main>
+
+  <section class="flow" id="import-screen" hidden>
+    <button class="back" id="back-button" type="button">‹ <span>Back</span></button>
+    <div class="flow-content">
+      <div class="mini-mark" aria-hidden="true">T</div>
+      <h2>Import your identity</h2>
+      <p class="intro">Enter the private identity key or backup string provided by your Torgram setup.</p>
+      <label for="identity-input">Identity backup</label>
+      <textarea id="identity-input" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your identity backup"></textarea>
+      <p class="security-note">This is sensitive. Only import an identity into the official Torgram app on a device you trust.</p>
+      <button class="submit" id="import-button" type="button">Import identity</button>
+    </div>
+  </section>
+
+  <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+
+  <!-- Reusable blocking progress dialog for native operations. -->
+  <div class="loading-overlay" id="loading-overlay" hidden
+       role="dialog" aria-modal="true" aria-labelledby="loading-title"
+       aria-describedby="loading-message">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <h3 id="loading-title">Please wait</h3>
+      <p id="loading-message">Working on your request…</p>
+    </div>
+  </div>
+
+  <script src="../shared/torgram.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

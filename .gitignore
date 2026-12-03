@@ -1,0 +1,28 @@
+# Android build folders
+build/
+**/build/
+
+# Output folders
+out/
+**/out/
+
+# Gradle
+.gradle/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+
+# Keystore files
+*.keystore
+*.jks
+
+# Compiled files
+*.apk
+*.aab
+*.dex
+*.class
+
+# Logs
+*.log
