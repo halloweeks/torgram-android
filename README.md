@@ -17,7 +17,26 @@ A decentralized messaging application built for privacy!
 2. **Public Key Handshake:** To authenticate, the client sends only its **public key** to the node.
 3. **Challenge Verification:** The node returns a unique cryptographic challenge, which your device signs with its private key to prove ownership without exposing any secrets.
 
-## 🚨 Disclaimer & Warning
-Torgram does **not** support, endorse, or facilitate any illegal activities or unlawful acts. Because Torgram is completely decentralized, the creator has no authority or control over independent nodes. 
 
-**Whoever runs a node is solely and fully responsible for the content hosted on it and any legal consequences resulting from its operation.**
+## ⚠️ Legal Disclaimer & Warning
+
+**Please read this disclaimer carefully before using, compiling, or running Torgram.**
+
+### 1. Client-Only Open-Source Software (No Hardcoded Nodes)
+**Torgram (`torgram-android`) is strictly a decentralized, open-source client application.** 
+* This software **does not contain any hardcoded node addresses, `.onion` links, public keys, directories, or default servers**.
+* Users can only connect to nodes whose public keys they independently obtain and manually enter.
+
+### 2. Zero Authority, Tracking, or Shutdown Capability
+Because Torgram operates on a completely decentralized architecture over the Tor network:
+* **No Central Control:** The creator and contributors of Torgram have **no authority, administrative access, or control** over any independent nodes.
+* **Inability to Track or Shut Down:** Torgram **cannot monitor, censor, track, block, or shut down** any node—even if a third party uses the protocol to operate an illegal or malicious service.
+
+### 3. Strictly Prohibited Use & Node Operator Liability
+* **No Endorsement of Illegal Activity:** Torgram is built solely for lawful privacy, security, and freedom of expression. The developer **does not support, encourage, endorse, or facilitate** any illegal, harmful, or unlawful activities.
+* **Sole Responsibility of Node Operators:** Any individual or entity who chooses to host or run a Torgram node is **100% solely responsible** for the content, services, moderation, and compliance with local and international laws on their infrastructure.
+* **User Responsibility:** End users are solely responsible for the nodes they choose to connect to and their own actions while using the software.
+
+### 4. Limitation of Liability ("As-Is" Software)
+This software is provided **"AS IS"**, without warranty of any kind, express or implied. In no event shall the creator, developers, or contributors of Torgram be held liable for any claim, damages, illegal content hosted on third-party nodes, or legal consequences arising from the use or misuse of this software.
+
